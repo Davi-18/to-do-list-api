@@ -1,12 +1,74 @@
 import { TaskService } from "../services/TaskService.js";
+import type { CreateTaskData } from "../models/Task.js";
+import type { Request, Response } from "express";
+import { error } from "node:console";
 
-class TaskController{
-    taskService:TaskService;
+class TaskController {
+    taskService: TaskService;
 
-    constructor(){
-        this.taskService= new TaskService();
+    constructor() {
+        this.taskService = new TaskService();
     }
-    
+
+    createTask(req: Request, res: Response) {
+        try {
+            const createData: CreateTaskData = req.body;
+            //Chama o service e guarda o retorno
+            const taskCreated = this.taskService.addNewTask(createData);
+            //retorna a task com codigo 201 created
+            return res.status(201).json(taskCreated);
+        } catch (e) {
+            //Garante e como um erro para poder receber sua mensagem sem problemas de tipo unknow
+            const error = e as Error;
+            return res.status(400).json({ erro: error.message });
+        }
+    }
+
+    deleteTask(req: Request, res: Response) {
+        try {
+            const taskId = Number(req.params.id);
+            this.taskService.deleteTaskById(taskId);
+
+            return res.status(204);
+        } catch (e) {
+            //Garante e como um erro para poder receber sua mensagem sem problemas de tipo unknow
+            const error = e as Error;
+            return res.status(404).json({ erro: error.message });
+        }
+    }
+
+    getAllTasks(req: Request, res: Response) {
+        const taskList = this.taskService.getAllTask();
+
+        return res.status(200).json(taskList);
+    }
+
+    getTaskById(req: Request, res: Response) {
+        try {
+            const taskId = Number(req.params.id);
+            const task = this.taskService.getTaskById(taskId);
+
+            return res.status(200).json(task);
+        } catch (e) {
+            //Garante e como um erro para poder receber sua mensagem sem problemas de tipo unknow
+            const error = e as Error;
+            return res.status(404).json({ erro: error.message });
+        }
+    }
+
+    updateTask(req: Request, res: Response) {
+        try {
+            const taskId = Number(req.params.id);
+            const updateData = req.body;
+            const updatedTask = this.taskService.updateTask(taskId, updateData);
+
+            return res.status(200).json(updatedTask);
+        } catch (e) {
+            //Garante e como um erro para poder receber sua mensagem sem problemas de tipo unknow
+            const error = e as Error;
+            return res.status(404).json({ erro: error.message });
+        }
+    }
 }
 
-export {TaskController};
+export { TaskController };

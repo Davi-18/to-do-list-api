@@ -23,6 +23,7 @@ class TaskService {
             };
             this.taskList.push(newTask);
             this.currentId++;
+            return newTask;
         } else {
             throw new Error("Obrigatorio fornecer nome e estado da tarefa!");
         }
@@ -49,7 +50,7 @@ class TaskService {
             throw new Error(`Tarefa de id: ${id} não encontrada!`);
         }
     }
-    
+
     updateTask(id: number, { name, description, isDone }: CreateTaskData) {
         const indexOfTask = this.taskList.findIndex((task) => task.id === id);
         //verifica se há tal id no array e se a tarefa não é nula (segurança TS)
