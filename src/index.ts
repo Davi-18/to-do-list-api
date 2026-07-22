@@ -1,31 +1,15 @@
-// src/index.ts
 import express from "express";
+import { taskRoutes } from "./routes/TaskRoutes.js";
 
 const app = express();
-const PORTA = 3333;
+const port = 3333;
 
-// Middleware "tradutor" de JSON (CRUCIAL)
-app.use(express.json());
+app.use(express.json()); // O "Tradutor de JSON"
 
-// --- NOSSAS ROTAS ---
+//Usa as rotas definidas no arquivo
+app.use("/tarefas", taskRoutes);
 
-// Rota 1: GET na raiz
-app.get("/", (req, res) => {
-    // Não usamos o 'req' aqui
-
-    // Usamos o 'res' para enviar uma resposta
-    res.status(200).json({ mensagem: "API funcionando!" });
-});
-
-// Rota 2: POST na raiz
-app.post("/", (req, res) => {
-    // Não usamos o 'req'
-
-    res.status(201).send("Recebemos seu POST! Obrigado!");
-});
-
-// --- FIM DAS ROTAS ---
-
-app.listen(PORTA, () => {
-    console.log(`🚀 Servidor rodando na porta ${PORTA}`);
+//Inicia a aplicação e loga a porta no console
+app.listen(port, () => {
+    console.log(`servidor: https://localhost:${port}`);
 });
