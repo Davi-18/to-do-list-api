@@ -36,8 +36,11 @@ class TaskController {
         }
     };
 
-    getAllTasks = (req: Request, res: Response) => {
-        const taskList = this.taskService.getAllTask();
+    getTasksList = (req: Request, res: Response) => {
+        const filter= req.query.isDone as string;
+        
+        
+        const taskList = this.taskService.getTasksList(filter);
 
         return res.status(200).json(taskList);
     };

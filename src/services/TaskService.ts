@@ -14,12 +14,12 @@ class TaskService {
         //Verifica se foi passado um nome e um estado para a task (descrição torna-se opcional)
         if (name && isDone !== undefined) {
             //usa ternario para mesmo se usuario não enviar o campo descrição, inicia-lo como ""
-            const auxDescription = description ===undefined ? "":description;
+            const auxDescription = description === undefined ? "" : description;
             let date = new Date();
             const newTask: Task = {
                 id: this.currentId,
                 name,
-                description:auxDescription,
+                description: auxDescription,
                 isDone,
                 createdAt: date.toISOString(),
             };
@@ -40,8 +40,19 @@ class TaskService {
             throw new Error(`Tarefa de id: ${id} não encontrada!`);
         }
     }
-    getAllTask() {
-        return this.taskList;
+    getTasksList(filter: string) {
+        //verifica o filtro, e retorna ela filtrada no valor, ou sem filtro
+        let filteredList:Task[];
+        if (filter==="true") {
+            filteredList = this.taskList.filter(task=>task.isDone);
+
+        } else if(filter==="false") {
+            filteredList = this.taskList.filter(task=>!task.isDone)
+
+        }else{
+            filteredList=this.taskList
+        }
+        return filteredList;
     }
     getTaskById(id: number) {
         const indexOfTask = this.taskList.findIndex((task) => task.id === id);
@@ -73,7 +84,7 @@ class TaskService {
                 isDone: newIsDone,
                 createdAt: currentTask.createdAt,
             };
-            this.taskList[indexOfTask]= updatedTask;
+            this.taskList[indexOfTask] = updatedTask;
             return updatedTask;
         } else {
             throw new Error(`Tarefa de id: ${id} não encontrada!`);

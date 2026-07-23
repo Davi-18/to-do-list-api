@@ -8,7 +8,7 @@ const taskController= new TaskController();
 
 taskRoutes.post("/",taskController.createTask);
 
-taskRoutes.get("/",taskController.getAllTasks);
+taskRoutes.get("/",taskController.getTasksList);
 
 taskRoutes.get("/:id",taskController.getTaskById);
 
