@@ -13,11 +13,13 @@ class TaskService {
     addNewTask({ name, description, isDone }: CreateTaskData) {
         //Verifica se foi passado um nome e um estado para a task (descrição torna-se opcional)
         if (name && isDone !== undefined) {
+            //usa ternario para mesmo se usuario não enviar o campo descrição, inicia-lo como ""
+            const auxDescription = description ===undefined ? "":description;
             let date = new Date();
             const newTask: Task = {
                 id: this.currentId,
                 name,
-                description,
+                description:auxDescription,
                 isDone,
                 createdAt: date.toISOString(),
             };
