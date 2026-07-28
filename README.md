@@ -10,13 +10,13 @@ Para a criação ou a atualização de objetos, alguma das propriedades podem se
     id:number;
     name:string;
     description:string;
-    isDone:boolean;
+    isCompleted:boolean;
     createdAt:string
 }
 ```
 
 **Get /tarefas** 
-Retorna todas as tarefas criadas, aceita query ?isDone=true|false para filtrar pelo estado da tarefa, não recebe corpo.
+Retorna todas as tarefas criadas, aceita query ?isCompleted=true|false para filtrar pelo estado da tarefa, não recebe corpo.
 
 **Get /tarefas/:id**
 Retorna a tarefa com id especificado, caso não exista tarefa com tal id retorna 404 com json de erro
@@ -27,7 +27,7 @@ Cria uma tarefas com os dados enviados no corpo da requisição, consegue criar 
 {
 "name":"Titulo",
 "description":"",
-"isDone":false
+"isCompleted":false
 }
 ```
 **Delete /tarefas/:id**
@@ -38,7 +38,7 @@ Atualiza a tarefa com tal id usando as informações enviadas no body, consegue 
 ```
 {
 "description":"nova descrição",
-"isDone":true
+"isCompleted":true
 }
 ```
 

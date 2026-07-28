@@ -10,9 +10,9 @@ class TaskService {
         this.currentId = 1;
     }
 
-    addNewTask({ name, description, isDone }: CreateTaskData) {
+    addNewTask({ name, description, isCompleted }: CreateTaskData) {
         //Verifica se foi passado um nome e um estado para a task (descrição torna-se opcional)
-        if (name && isDone !== undefined) {
+        if (name && isCompleted !== undefined) {
             //usa ternario para mesmo se usuario não enviar o campo descrição, inicia-lo como ""
             const auxDescription = description === undefined ? "" : description;
             let date = new Date();
@@ -20,7 +20,7 @@ class TaskService {
                 id: this.currentId,
                 name,
                 description: auxDescription,
-                isDone,
+                isCompleted,
                 createdAt: date.toISOString(),
             };
             this.taskList.push(newTask);
@@ -44,10 +44,10 @@ class TaskService {
         //verifica o filtro, e retorna ela filtrada no valor, ou sem filtro
         let filteredList:Task[];
         if (filter==="true") {
-            filteredList = this.taskList.filter(task=>task.isDone);
+            filteredList = this.taskList.filter(task=>task.isCompleted);
 
         } else if(filter==="false") {
-            filteredList = this.taskList.filter(task=>!task.isDone)
+            filteredList = this.taskList.filter(task=>!task.isCompleted)
 
         }else{
             filteredList=this.taskList
@@ -64,7 +64,7 @@ class TaskService {
         }
     }
 
-    updateTask(id: number, { name, description, isDone }: CreateTaskData) {
+    updateTask(id: number, { name, description, isCompleted }: CreateTaskData) {
         const indexOfTask = this.taskList.findIndex((task) => task.id === id);
         //verifica se há tal id no array e se a tarefa não é nula (segurança TS)
         if (indexOfTask !== -1 && this.taskList[indexOfTask]) {
@@ -74,14 +74,14 @@ class TaskService {
             const newDescription = description
                 ? description
                 : currentTask?.description;
-            const newIsDone =
-                isDone !== undefined ? isDone : currentTask?.isDone;
+            const newisCompleted =
+                isCompleted !== undefined ? isCompleted : currentTask?.isCompleted;
 
             const updatedTask: Task = {
                 id: currentTask.id,
                 name: newName,
                 description: newDescription,
-                isDone: newIsDone,
+                isCompleted: newisCompleted,
                 createdAt: currentTask.createdAt,
             };
             this.taskList[indexOfTask] = updatedTask;

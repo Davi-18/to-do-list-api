@@ -37,7 +37,7 @@ class TaskController {
     };
 
     getTasksList = (req: Request, res: Response) => {
-        const filter= req.query.isDone as string;
+        const filter= req.query.isCompleted as string;
         
         
         const taskList = this.taskService.getTasksList(filter);
