@@ -10,7 +10,7 @@ class TaskService {
         this.prisma = prisma;
     }
 
-    async addNewTask({ name, description, isCompleted }: CreateTaskData) {
+    async create({ name, description, isCompleted }: CreateTaskData) {
         //Verifica se foi passado um nome e um estado para a task (descrição torna-se opcional)
         if (name && isCompleted !== undefined) {
             //usa ternario para mesmo se usuario não enviar o campo descrição, inicia-lo como ""
@@ -31,7 +31,7 @@ class TaskService {
         }
     }
 
-    async deleteTaskById(id: number) {
+    async delete(id: number) {
         try {
             await prisma.task.delete({ where: { id } });
         } catch (e) {
@@ -48,7 +48,7 @@ class TaskService {
         }
     }
 
-    async getTasksList(filter: string) {
+    async getAll(filter: string) {
         let taskList: Task[];
         //verifica o filtro para fazer a chamda do banco
         if (filter === "true") {
@@ -64,7 +64,7 @@ class TaskService {
         }
         return taskList;
     }
-    async getTaskById(id: number) {
+    async getById(id: number) {
         const task = await this.prisma.task.findUnique({ where: { id } });
         //se a task for nula retorna o erro
         if (task) {
@@ -74,7 +74,7 @@ class TaskService {
         }
     }
 
-    async updateTask(
+    async update(
         id: number,
         { name, description, isCompleted }: CreateTaskData,
     ) {
