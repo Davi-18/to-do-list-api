@@ -9,11 +9,11 @@ class TaskController {
         this.taskService = new TaskService();
     }
 
-    createTask = (req: Request, res: Response) => {
+    createTask = async (req: Request, res: Response) => {
         try {
             const createData: CreateTaskData = req.body;
             //Chama o service e guarda o retorno
-            const taskCreated = this.taskService.addNewTask(createData);
+            const taskCreated = await this.taskService.addNewTask(createData);
             //retorna a task com codigo 201 created
             return res.status(201).json(taskCreated);
         } catch (e) {
@@ -23,10 +23,10 @@ class TaskController {
         }
     };
 
-    deleteTask = (req: Request, res: Response) => {
+    deleteTask = async (req: Request, res: Response) => {
         try {
             const taskId = Number(req.params.id);
-            this.taskService.deleteTaskById(taskId);
+            await this.taskService.deleteTaskById(taskId);
 
             return res.sendStatus(204);
         } catch (e) {
@@ -36,19 +36,19 @@ class TaskController {
         }
     };
 
-    getTasksList = (req: Request, res: Response) => {
+    getTasksList = async (req: Request, res: Response) => {
         const filter= req.query.isCompleted as string;
         
         
-        const taskList = this.taskService.getTasksList(filter);
+        const taskList = await this.taskService.getTasksList(filter);
 
         return res.status(200).json(taskList);
     };
 
-    getTaskById = (req: Request, res: Response) => {
+    getTaskById = async (req: Request, res: Response) => {
         try {
             const taskId = Number(req.params.id);
-            const task = this.taskService.getTaskById(taskId);
+            const task = await this.taskService.getTaskById(taskId);
 
             return res.status(200).json(task);
         } catch (e) {
@@ -58,11 +58,11 @@ class TaskController {
         }
     };
 
-    updateTask = (req: Request, res: Response) => {
+    updateTask = async (req: Request, res: Response) => {
         try {
             const taskId = Number(req.params.id);
             const updateData = req.body;
-            const updatedTask = this.taskService.updateTask(taskId, updateData);
+            const updatedTask = await this.taskService.updateTask(taskId, updateData);
 
             return res.status(200).json(updatedTask);
         } catch (e) {

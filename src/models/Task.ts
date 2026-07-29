@@ -3,7 +3,7 @@ export interface Task{
     name:string;
     description:string;
     isCompleted:boolean;
-    createdAt:string
+    createdAt:Date;
 }
 
 export type CreateTaskData = Omit<Task,"id"|"createdAt">;
