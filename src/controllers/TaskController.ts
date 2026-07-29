@@ -1,6 +1,8 @@
 import { TaskService } from "../services/TaskService.js";
 import type { CreateTaskData } from "../models/Task.js";
 import type { Request, Response } from "express";
+import { error } from "node:console";
+import { httpError } from "../errors/httpError.js";
 
 class TaskController {
     taskService: TaskService;
@@ -17,9 +19,12 @@ class TaskController {
             //retorna a task com codigo 201 created
             return res.status(201).json(taskCreated);
         } catch (e) {
-            //Garante e como um erro para poder receber sua mensagem sem problemas de tipo unknow
-            const error = e as Error;
-            return res.status(400).json({ erro: error.message });
+            if (e instanceof httpError) {
+                return res.status(e.statusCode).json({ erro: e.message });
+            } else {
+                let error = e as Error;
+                return res.status(500).json({ erro: error.message });
+            }
         }
     };
 
@@ -30,19 +35,30 @@ class TaskController {
 
             return res.sendStatus(204);
         } catch (e) {
-            //Garante e como um erro para poder receber sua mensagem sem problemas de tipo unknow
-            const error = e as Error;
-            return res.status(404).json({ erro: error.message });
+            if (e instanceof httpError) {
+                return res.status(e.statusCode).json({ erro: e.message });
+            } else {
+                let error = e as Error;
+                return res.status(500).json({ erro: error.message });
+            }
         }
     };
 
     getAll = async (req: Request, res: Response) => {
-        const filter= req.query.isCompleted as string;
-        
-        
-        const taskList = await this.taskService.getAll(filter);
+        try {
+            const filter = req.query.isCompleted as string;
 
-        return res.status(200).json(taskList);
+            const taskList = await this.taskService.getAll(filter);
+
+            return res.status(200).json(taskList);
+        } catch (e) {
+            if (e instanceof httpError) {
+                return res.status(e.statusCode).json({ erro: e.message });
+            } else {
+                let error = e as Error;
+                return res.status(500).json({ erro: error.message });
+            }
+        }
     };
 
     getById = async (req: Request, res: Response) => {
@@ -52,9 +68,12 @@ class TaskController {
 
             return res.status(200).json(task);
         } catch (e) {
-            //Garante e como um erro para poder receber sua mensagem sem problemas de tipo unknow
-            const error = e as Error;
-            return res.status(404).json({ erro: error.message });
+            if (e instanceof httpError) {
+                return res.status(e.statusCode).json({ erro: e.message });
+            } else {
+                let error = e as Error;
+                return res.status(500).json({ erro: error.message });
+            }
         }
     };
 
@@ -62,13 +81,19 @@ class TaskController {
         try {
             const taskId = Number(req.params.id);
             const updateData = req.body;
-            const updatedTask = await this.taskService.update(taskId, updateData);
+            const updatedTask = await this.taskService.update(
+                taskId,
+                updateData,
+            );
 
             return res.status(200).json(updatedTask);
         } catch (e) {
-            //Garante e como um erro para poder receber sua mensagem sem problemas de tipo unknow
-            const error = e as Error;
-            return res.status(404).json({ erro: error.message });
+            if (e instanceof httpError) {
+                return res.status(e.statusCode).json({ erro: e.message });
+            } else {
+                let error = e as Error;
+                return res.status(500).json({ erro: error.message });
+            }
         }
     };
 }

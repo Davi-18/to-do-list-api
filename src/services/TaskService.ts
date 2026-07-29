@@ -2,6 +2,7 @@ import type { Task, CreateTaskData } from "../models/Task.js";
 import { prisma } from "../config/prismaClient.js";
 import type { PrismaClient } from "../../generated/prisma/client.js";
 import { PrismaClientKnownRequestError } from "@prisma/client/runtime/client";
+import { httpError } from "../errors/httpError.js";
 
 class TaskService {
     prisma: PrismaClient;
@@ -27,7 +28,7 @@ class TaskService {
 
             return createdTask;
         } else {
-            throw new Error("Obrigatorio fornecer nome e estado da tarefa!");
+            throw new httpError("Obrigatorio fornecer nome e estado da tarefa!",400);
         }
     }
 
@@ -35,14 +36,14 @@ class TaskService {
         try {
             await prisma.task.delete({ where: { id } });
         } catch (e) {
-            //e é por padrão unknow
+            //catch gera um e que por padrão é unknow
             const error = e as Error;
             // Código P2025 = "Registro não encontrado para a operação"
             if (
                 error instanceof PrismaClientKnownRequestError &&
                 error.code === "P2025"
             ) {
-                throw new Error(`Tarefa de id: ${id} não encontrada!`);
+                throw new httpError(`Tarefa de id: ${id} não encontrada!`, 404);
             }
             throw error; // Outros erros são lançados diretamente
         }
@@ -70,7 +71,7 @@ class TaskService {
         if (task) {
             return task;
         } else {
-            throw new Error(`Tarefa de id: ${id} não encontrada!`);
+            throw new httpError(`Tarefa de id: ${id} não encontrada!`, 404);
         }
     }
 
@@ -89,14 +90,14 @@ class TaskService {
             });
             return updatedTask;
         } catch (e) {
-            //e é por padrão unknow
+            //catch gera um e que por padrão é unknow
             const error = e as Error;
             // Código P2025 = "Registro não encontrado para a operação"
             if (
                 error instanceof PrismaClientKnownRequestError &&
                 error.code === "P2025"
             ) {
-                throw new Error(`Tarefa de id: ${id} não encontrada!`);
+                throw new httpError(`Tarefa de id: ${id} não encontrada!`, 404);
             }
             throw error; // Outros erros são lançados diretamente
         }
