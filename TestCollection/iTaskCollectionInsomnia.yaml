@@ -1,0 +1,726 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: iTask collection
+meta:
+  id: wrk_4a3d3b7485904821873ebd16d2cd4b18
+  created: 1784727613997
+  modified: 1784727613997
+  description: ""
+collection:
+  - name: Must Suceed
+    meta:
+      id: fld_2cd36da85708403ba855d86d03f2dfd2
+      created: 1784740667580
+      modified: 1785432269072
+      sortKey: -1784740927250
+      description: ""
+    children:
+      - url: localhost:3333/tarefas
+        name: 2-Create first task
+        meta:
+          id: req_779bfb7974924d48b6190ffdd1b8d105
+          created: 1784727679603
+          modified: 1785432086148
+          isPrivate: false
+          description: ""
+          sortKey: -1784740857496
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"name":"Testar a aplicação",
+            	"description":"Criar os request no insomnia para testar",
+            	"isCompleted":false	
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/12.6.0
+            description: ""
+            disabled: false
+        scripts:
+          afterResponse: |
+            const body =  insomnia.response.json();
+            await insomnia.environment.set("updatedId", body.id);
+
+            const status = insomnia.response.code;
+
+            const created = Number(insomnia.environment.get("createdCount")|0);
+
+            insomnia.environment.set("createdCount", created + 1);
+
+            insomnia.test('Retorna 201 Created', () => {
+                insomnia.expect(status).to.eql(201);
+            		
+            });
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: localhost:3333/tarefas
+        name: 5-Get all tasks
+        meta:
+          id: req_3790b1f7969c44d897d01abb167c8b16
+          created: 1784728137986
+          modified: 1785432150881
+          isPrivate: false
+          description: ""
+          sortKey: -1784740857408.5
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/12.6.0
+            description: ""
+            disabled: false
+        scripts:
+          afterResponse: |-
+            const jsonBody =  insomnia.response.json();
+            const status = insomnia.response.code;
+            const initial = Number(insomnia.environment.get("initialCount")|0);
+            const created = Number(insomnia.environment.get("createdCount")|0);
+
+            insomnia.test('Retorna 200 OK', () => {
+                insomnia.expect(status).to.eql(200);
+            });
+            insomnia.test('Retorna o numero correto de tasks', ()=>{
+            	insomnia.expect(jsonBody.length).to.eql(initial+created);
+            });
+            console.log(initial);
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: localhost:3333/tarefas
+        name: 3-Create task without descr.
+        meta:
+          id: req_46d399d15962487b8a2161e559aa96b0
+          created: 1784728652994
+          modified: 1785432111738
+          isPrivate: false
+          description: ""
+          sortKey: -1784740857446
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"name":"Participar no onboarding de 28/07",
+            	"isCompleted":false
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/12.6.0
+            description: ""
+            disabled: false
+        scripts:
+          afterResponse: |
+            const body = insomnia.response.json();
+            await insomnia.environment.set("getId", body.id);
+
+            const status =  insomnia.response.code;
+
+            const created = Number(insomnia.environment.get("createdCount")|0);
+             insomnia.environment.set("createdCount", created + 1);
+            insomnia.test('Retorna 201 Created', () => {
+                insomnia.expect(status).to.eql(201);
+            		
+            });
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: localhost:3333/tarefas/:id
+        name: 6-Get task by id
+        meta:
+          id: req_23e0951719ca4ac7a194dac6320ca354
+          created: 1784730948734
+          modified: 1785432166009
+          isPrivate: false
+          description: ""
+          sortKey: -1784740857402.25
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/12.6.0
+            description: ""
+            disabled: false
+        scripts:
+          afterResponse: |-
+            const status= insomnia.response.code;
+
+            insomnia.test('Status code is 200', () => {
+                insomnia.expect(status).to.eql(200);
+            		
+            });
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+        pathParameters:
+          - name: id
+            value: "{{ _.getId }}"
+      - url: localhost:3333/tarefas/:id
+        name: 9-Delete task by id
+        meta:
+          id: req_e399c6fa6d6648b1a674a83e2a4a778c
+          created: 1784731043007
+          modified: 1785431653130
+          isPrivate: false
+          description: ""
+          sortKey: -1784740857399.125
+        method: DELETE
+        headers:
+          - name: User-Agent
+            value: insomnia/12.6.0
+            description: ""
+            disabled: false
+        scripts:
+          afterResponse: |-
+            const status = insomnia.response.code;
+
+            insomnia.test('Status code is 204', () => {
+                insomnia.expect(status).to.eql(204);
+            		
+            });
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+        pathParameters:
+          - name: id
+            value: "{{ _.deletedId }}"
+      - url: localhost:3333/tarefas/:id
+        name: 10-Update task
+        meta:
+          id: req_d679dcc8777e45249f961467b4157d78
+          created: 1784731456750
+          modified: 1785432188887
+          isPrivate: false
+          description: ""
+          sortKey: -1784740857397.5625
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"name":"Testar a aplicação no Insomnia",
+            	"isCompleted":true
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/12.6.0
+            description: ""
+            disabled: false
+        scripts:
+          afterResponse: |
+            const status = insomnia.response.code;
+
+
+            insomnia.test('Status code is 200', () => {
+                insomnia.expect(status).to.eql(200);
+            		
+            });
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+        pathParameters:
+          - name: id
+            value: "{{ _.updatedId }}"
+      - url: localhost:3333/tarefas
+        name: 4-Create task to be deleted
+        meta:
+          id: req_1e0ae825b17843b4b9d15b70d9d44a98
+          created: 1784740560633
+          modified: 1785432135069
+          isPrivate: false
+          description: ""
+          sortKey: -1784740857421
+        method: POST
+        body:
+          mimeType: application/json
+          text: >-
+            {
+            	"name":"Para ser deletada",
+            	"description":"Será deletada pelo delete e seu id sera usado em testes de erros",
+            	"isCompleted":true
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/12.6.0
+            description: ""
+            disabled: false
+        scripts:
+          afterResponse: >
+            // salva o id para ser usado no request de delete, e depois nos que
+            devem acessar um id não existente 
+
+            const body = insomnia.response.json();
+
+            await insomnia.environment.set("deletedId", body.id);
+
+
+            const status = insomnia.response.code;
+
+            const created = Number( insomnia.environment.get("createdCount")|0);
+             insomnia.environment.set("createdCount", created + 1);
+            insomnia.test('Retorna 201 Created', () => {
+                insomnia.expect(status).to.eql(201);
+
+            		
+            });
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: localhost:3333/tarefas
+        name: 1-Initial get
+        meta:
+          id: req_a44d6e99855c4573902525c83172a1a8
+          created: 1784812787451
+          modified: 1785432040378
+          isPrivate: false
+          description: ""
+          sortKey: -1784812787451
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/12.6.0
+            description: ""
+            disabled: false
+        scripts:
+          afterResponse: >+
+            //executa um get inicial para receber o numero de tarefas ja
+            existentes, para verfificar se apos os post foram adicionadas
+            corretamente o numero de tarefas
+
+            const jsonBody = insomnia.response.json();
+
+
+            insomnia.environment.set("initialCount",jsonBody.length);
+
+            insomnia.environment.set("createdCount",0);
+
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: localhost:3333/tarefas/
+        name: 7-Get not completed tasks
+        meta:
+          id: req_efe4dcdac1374d7bb681f884a0749523
+          created: 1784827838570
+          modified: 1785432171850
+          isPrivate: false
+          description: ""
+          sortKey: -1784740857400.6875
+        method: GET
+        parameters:
+          - name: isCompleted
+            value: "false"
+            description: ""
+            disabled: false
+        headers:
+          - name: User-Agent
+            value: insomnia/12.6.0
+            description: ""
+            disabled: false
+        scripts:
+          afterResponse: |-
+            const bodyJson = insomnia.response.json();
+            const status=insomnia.response.code;
+
+            insomnia.test('Retorna 200 OK', () => {
+                insomnia.expect(status).to.eql(200);
+            });
+            insomnia.test("Verifica se todas não foram completas",()=>{
+            	for(let i=0;i<bodyJson.length;i++){
+            		insomnia.expect(bodyJson[i].isCompleted).to.eql(false);
+            	}
+            })
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: localhost:3333/tarefas
+        name: 8-Get completed tasks
+        meta:
+          id: req_d8dfad8b07ad4c97a6ecf470957b91d8
+          created: 1784835612986
+          modified: 1785432179681
+          isPrivate: false
+          description: ""
+          sortKey: -1784740857399.9062
+        method: GET
+        parameters:
+          - name: isCompleted
+            value: "true"
+            description: ""
+            disabled: false
+        headers:
+          - name: User-Agent
+            value: insomnia/12.6.0
+            description: ""
+            disabled: false
+        scripts:
+          afterResponse: |-
+            const bodyJson = insomnia.response.json();
+            const status=insomnia.response.code;
+
+            insomnia.test('Retorna 200 OK', () => {
+                insomnia.expect(status).to.eql(200);
+            });
+            insomnia.test("Verifica se todas não foram completas",()=>{
+            	for(let i=0;i<bodyJson.length;i++){
+            		insomnia.expect(bodyJson[i].isCompleted).to.eql(true);
+            	}
+            })
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: Must Fail
+    meta:
+      id: fld_44b9cff5b4d54240960be36a29d1cc35
+      created: 1784740927150
+      modified: 1785432269361
+      sortKey: -1784740927150
+      description: ""
+    children:
+      - url: localhost:3333/tarefas
+        name: 12-Create an task without name
+        meta:
+          id: req_a865ed809e3446de887c74ba89c88654
+          created: 1784740934385
+          modified: 1785432217994
+          isPrivate: false
+          description: ""
+          sortKey: -1784823127978
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"description":"tarefa sem nome falha",
+            	"isCompleted":false
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/12.6.0
+            description: ""
+            disabled: false
+        scripts:
+          afterResponse: |-
+            const status = insomnia.response.code;
+
+            insomnia.test('Retorna 400 Bad request', () => {
+                insomnia.expect(status).to.eql(400);
+            		
+            });
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: localhost:3333/tarefas/:id
+        name: 13-Get by non-existent id
+        meta:
+          id: req_a88acad708e64f73b49c19b57014a37f
+          created: 1784822926268
+          modified: 1785432223027
+          isPrivate: false
+          description: ""
+          sortKey: -1784823127928
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/12.6.0
+            description: ""
+            disabled: false
+        scripts:
+          afterResponse: >-
+            //usa o id deletado em testes anteriores e verifica se foi retornado
+            erro
+
+            const status = insomnia.response.code;
+
+
+            insomnia.test('Retorna 404 Not Found', () => {
+                insomnia.expect(status).to.eql(404);
+
+            		
+            });
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+        pathParameters:
+          - name: id
+            value: "{{ _.deletedId }}"
+      - url: localhost:3333/tarefas/:id
+        name: 14-Update by non-existing id
+        meta:
+          id: req_98fd25fe7a674c3a93f84f6f4d75a84e
+          created: 1784823127878
+          modified: 1785432228374
+          isPrivate: false
+          description: ""
+          sortKey: -1784823127878
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"name":"Testar a aplicação no Insomnia",
+            	"isCompleted":true
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/12.6.0
+            description: ""
+            disabled: false
+        scripts:
+          afterResponse: |-
+            const status = insomnia.response.code;
+
+            insomnia.test('Retorna 404 Not Found', () => {
+                insomnia.expect(status).to.eql(404);
+            		
+            });
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+        pathParameters:
+          - name: id
+            value: "{{ _.deletedId }}"
+      - url: localhost:3333/tarefas/:id
+        name: 15-Delete by non-existent id
+        meta:
+          id: req_b8c8df7eb02c47cdbc00f264d47d064f
+          created: 1784823266023
+          modified: 1785432233343
+          isPrivate: false
+          description: ""
+          sortKey: -1784823127778
+        method: DELETE
+        headers:
+          - name: User-Agent
+            value: insomnia/12.6.0
+            description: ""
+            disabled: false
+        scripts:
+          afterResponse: |-
+            const status = insomnia.response.code;
+
+            insomnia.test('Retorna 404 Not Found', () => {
+                insomnia.expect(status).to.eql(404);
+            		
+            });
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+        pathParameters:
+          - name: id
+            value: "{{ _.deletedId }}"
+      - url: localhost:3333/tarefas
+        name: 11-Comparate get
+        meta:
+          id: req_fa7277b4c913454d9189685c31f7a3c4
+          created: 1784823363983
+          modified: 1785432212973
+          isPrivate: false
+          description: ""
+          sortKey: -1784823363983
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/12.6.0
+            description: ""
+            disabled: false
+        scripts:
+          afterResponse: >-
+            // Pega o estado das tarefas antes dos testes para garantir que os
+            request falhos não fizeram nenhuma alteração
+
+            const body = insomnia.response.json();
+
+
+            await insomnia.environment.set(
+                "tasksBefore",
+                JSON.stringify(body)
+            );
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: localhost:3333/tarefas
+        name: 16-Assert no changes
+        meta:
+          id: req_c17a28591b8447959553ede0b7437f50
+          created: 1784823647953
+          modified: 1785432250635
+          isPrivate: false
+          description: ""
+          sortKey: -1784823127678
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/12.6.0
+            description: ""
+            disabled: false
+        scripts:
+          afterResponse: |-
+            const body = insomnia.response.json();
+
+            const tasksBefore = JSON.parse(
+                insomnia.environment.get("tasksBefore")
+            );
+
+            insomnia.test("Objects were not modified", () => {
+                insomnia.expect(body).to.deep.equal(tasksBefore);
+            });
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_148e73ce4f1912018aca7e45c9a4d2d4e757a39c
+    created: 1784727614003
+    modified: 1785432269359
+environments:
+  name: Base Environment
+  meta:
+    id: env_148e73ce4f1912018aca7e45c9a4d2d4e757a39c
+    created: 1784727614000
+    modified: 1785432269361
+    isPrivate: false
+  data:
+    createdCount: 3
+    initialCount: 20
+    tasksBefore: '[{"id":1,"name":"Testar a aplicação no
+      Insomnia","description":"Criar os request no insomnia para
+      testar","isCompleted":true,"createdAt":"2026-07-29T16:29:43.400Z"},{"id":2,"name":"Participar
+      no onboarding de
+      28/07","description":"","isCompleted":false,"createdAt":"2026-07-29T16:29:43.501Z"},{"id":4,"name":"Testar
+      a aplicação no Insomnia","description":"Criar os request no insomnia para
+      testar","isCompleted":true,"createdAt":"2026-07-29T16:31:16.751Z"},{"id":5,"name":"Participar
+      no onboarding de
+      28/07","description":"","isCompleted":false,"createdAt":"2026-07-29T16:31:16.833Z"},{"id":7,"name":"Testar
+      a aplicação no Insomnia","description":"Criar os request no insomnia para
+      testar","isCompleted":true,"createdAt":"2026-07-29T16:31:17.817Z"},{"id":8,"name":"Participar
+      no onboarding de
+      28/07","description":"","isCompleted":false,"createdAt":"2026-07-29T16:31:17.888Z"},{"id":10,"name":"Testar
+      a aplicação no Insomnia","description":"Criar os request no insomnia para
+      testar","isCompleted":true,"createdAt":"2026-07-29T16:31:19.070Z"},{"id":11,"name":"Participar
+      no onboarding de
+      28/07","description":"","isCompleted":false,"createdAt":"2026-07-29T16:31:19.165Z"},{"id":13,"name":"Testar
+      a aplicação no Insomnia","description":"Criar os request no insomnia para
+      testar","isCompleted":true,"createdAt":"2026-07-29T16:31:20.252Z"},{"id":14,"name":"Participar
+      no onboarding de
+      28/07","description":"","isCompleted":false,"createdAt":"2026-07-29T16:31:20.335Z"},{"id":16,"name":"Testar
+      a aplicação no Insomnia","description":"Criar os request no insomnia para
+      testar","isCompleted":true,"createdAt":"2026-07-29T16:31:21.418Z"},{"id":17,"name":"Participar
+      no onboarding de
+      28/07","description":"","isCompleted":false,"createdAt":"2026-07-29T16:31:21.489Z"},{"id":19,"name":"Testar
+      a aplicação no Insomnia","description":"Criar os request no insomnia para
+      testar","isCompleted":true,"createdAt":"2026-07-29T23:15:17.856Z"},{"id":20,"name":"Participar
+      no onboarding de
+      28/07","description":"","isCompleted":false,"createdAt":"2026-07-29T23:15:17.927Z"},{"id":22,"name":"Testar
+      a aplicação no Insomnia","description":"Criar os request no insomnia para
+      testar","isCompleted":true,"createdAt":"2026-07-29T23:15:19.126Z"},{"id":23,"name":"Participar
+      no onboarding de
+      28/07","description":"","isCompleted":false,"createdAt":"2026-07-29T23:15:19.182Z"},{"id":25,"name":"Testar
+      a aplicação no Insomnia","description":"Criar os request no insomnia para
+      testar","isCompleted":true,"createdAt":"2026-07-29T23:15:19.901Z"},{"id":26,"name":"Participar
+      no onboarding de
+      28/07","description":"","isCompleted":false,"createdAt":"2026-07-29T23:15:19.940Z"},{"id":28,"name":"Testar
+      a aplicação no Insomnia","description":"Criar os request no insomnia para
+      testar","isCompleted":true,"createdAt":"2026-07-29T23:16:14.924Z"},{"id":29,"name":"Participar
+      no onboarding de
+      28/07","description":"","isCompleted":false,"createdAt":"2026-07-29T23:16:14.984Z"},{"id":31,"name":"Testar
+      a aplicação no Insomnia","description":"Criar os request no insomnia para
+      testar","isCompleted":true,"createdAt":"2026-07-30T17:24:28.536Z"},{"id":32,"name":"Participar
+      no onboarding de
+      28/07","description":"","isCompleted":false,"createdAt":"2026-07-30T17:24:28.617Z"}]'
+    deletedId: 33
+    updatedId: 31
+    getId: 32
