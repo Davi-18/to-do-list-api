@@ -45,6 +45,6 @@ Atualiza a tarefa com tal id usando as informações enviadas no body, consegue 
 ## Aspectos Técnicos
 O projeta implementa uma api REST usando node js + express, sendo utilizado para melhor organização do código a arquitetura MVC separando src em routes, controllers, services e models, permitindo assim maior escalabilidade.
 
-Os testes foram realizados usando o Insomnia, configurando testes que verificam o status de cada request além de se os post realmente criaram tarefas e que os testes que devem falhar não realizaram alterações nos dados.
+Os testes foram realizados usando o Insomnia, configurando testes que verificam o status de cada request além de se os post realmente criaram tarefas e que os testes que devem falhar não realizaram alterações nos dados. Posteriorimente foi portado os testes para o postman, estando os dois arquivos para teste na pasta TestCollection
 
-Um ponto importante é que a lista foi gerenciada como um objeto padrão do javascript, ou seja não há conexão com banco de dados ou armazenamento em disco, sendo então os dados perdidoss a cada reinicio do sistema.
+Para armazenar os dados das tarefas é utilizado um banco de dados mysql, gerenciado pelo prisma, mantendo maior segurança e facilidade no desenvolvimento, sendo assim em cada request recebido a api faz a chamada de uma instancia do prisma para realizar o CRUD no banco.
